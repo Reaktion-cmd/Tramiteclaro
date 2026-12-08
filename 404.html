@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Página no encontrada — TrámiteClaro</title>
+  <style>
+    :root { --azul: #1b4b8f; --azul-oscuro: #123566; --fondo: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--azul-oscuro), var(--azul));
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+    }
+    .caja { max-width: 520px; }
+    .caja h1 { font-size: 5.5rem; margin: 0; line-height: 1; }
+    .caja h2 { margin: 6px 0 14px; font-size: 1.4rem; }
+    .caja p { opacity: 0.85; font-size: 0.95rem; line-height: 1.6; }
+    .acciones { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primario { background: #fff; color: var(--azul); }
+    .btn-secundario { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+    .btn-secundario:hover { background: rgba(255,255,255,0.25); }
+    .aviso { margin-top: 30px; font-size: 0.78rem; opacity: 0.65; }
+  </style>
+</head>
+<body>
+  <main class="caja">
+    <img src="logo.png" alt="Logo de TrámiteClaro" style="width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); margin-bottom: 6px;" />
+    <h1>404</h1>
+    <h2>Esta página no existe</h2>
+    <p>
+      La dirección que buscaste no se encuentra en TrámiteClaro, la app que explica
+      trámites y documentos de Chile en lenguaje sencillo.
+    </p>
+    <div class="acciones">
+      <a class="btn btn-primario" href="/">← Volver al inicio</a>
+      <a class="btn btn-secundario" href="https://www.chileatiende.gob.cl" target="_blank" rel="noopener">ChileAtiende (ayuda oficial)</a>
+    </div>
+    <p class="aviso">⚠️ La información de TrámiteClaro es orientativa y no sustituye asesoramiento profesional.</p>
+  </main>
+</body>
+</html>

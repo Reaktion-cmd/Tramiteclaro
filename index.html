@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Cabeceras de seguridad (equivalente a headers HTTP para un archivo local sin servidor):
+       bloquea scripts/estilos de origen ajeno, solo permite conectar con la API de Gemini,
+       y cargar fuentes de Google Fonts. Probado para file:// y hosting web. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: data: https://fonts.gstatic.com; img-src 'self' file: data:; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#f9f9fd" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="logo.png" />
+  <!-- Tipografía Roboto (Material Design 3). Sin internet cae a system-ui sin problema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>TrámiteClaro — Traductor de trámites cotidianos (Chile)</title>
+  <meta name="description" content="Explicaciones en lenguaje sencillo de trámites y documentos administrativos de Chile, con fuentes oficiales. No sustituye asesoramiento profesional." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="barra-progreso" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <button id="btn-inicio" class="marca" type="button" title="Ir al inicio de la página">
+        <span class="logo"><img src="logo.png" alt="Logo de TrámiteClaro" /></span>
+        <span class="marca-texto">
+          <h1>TrámiteClaro</h1>
+          <p class="tagline">Trámites y documentos de Chile, explicados en lenguaje sencillo</p>
+        </span>
+      </button>
+    </div>
+    <div class="topbar-derecha">
+      <div class="searchbox">
+        <input type="search" id="buscar" maxlength="80" placeholder="Buscar en todo el sitio… (ej: finiquito, cédula, renta)" autocomplete="off" />
+      </div>
+      <button id="btn-tema" class="btn-tema" title="Cambiar entre modo claro y oscuro">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <div class="disclaimer-banner" role="note">
+    ⚠️ <strong>Aviso importante:</strong> esta herramienta solo <em>explica</em> en lenguaje simple.
+    La información es orientativa y puede quedar desactualizada. <strong>No sustituye el asesoramiento
+    de un profesional</strong> (abogado, contador, asistente social) ni la información oficial del
+    organismo correspondiente. Antes de actuar, <strong>confirma siempre en la fuente oficial</strong>
+    (enlaces al final de cada ficha).
+  </div>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab active" data-tab="tramites">📋 Trámites</button>
+    <button class="tab" data-tab="documentos">📄 Documentos</button>
+    <button class="tab" data-tab="analizador">🔍 Analizar un texto</button>
+    <button class="tab" data-tab="ia">🤖 Explicar con IA</button>
+    <button class="tab" data-tab="ayuda">❓ Cómo usar</button>
+  </nav>
+
+  <main>
+    <section id="panel-tramites" class="panel active">
+      <div class="filters" id="filtros-tramites"></div>
+      <div class="grid" id="lista-tramites"></div>
+    </section>
+
+    <section id="panel-documentos" class="panel">
+      <div class="filters" id="filtros-documentos"></div>
+      <div class="grid" id="lista-documentos"></div>
+    </section>
+
+    <section id="panel-analizador" class="panel">
+      <div class="card analyzer-card">
+        <h2>🔍 Analizador de texto</h2>
+        <p>
+          Copia y pega aquí el texto de un documento (carta de despido, citación judicial, notificación
+          de deuda, boleta, correo de una institución…) y la app intentará detectar <strong>de qué se trata,
+          montos, fechas y plazos</strong>, y te dirá qué mirar con atención y dónde pedir ayuda.
+        </p>
+        <p class="hint">Todo se procesa <strong>en tu navegador</strong>: nada se envía a internet. Es un
+        análisis automático y aproximado: si el documento es importante (demanda, despido, embargo),
+        <strong>consultá con un profesional</strong>.</p>
+        <textarea id="texto-analizar" rows="9" maxlength="50000" placeholder="Pega aquí el texto del documento…"></textarea>
+        <button id="btn-analizar" class="btn-primary">Analizar texto</button>
+        <div id="resultado-analisis"></div>
+      </div>
+    </section>
+
+    <section id="panel-ia" class="panel">
+      <div class="card">
+        <h2>🤖 Explicar cualquier documento con IA (Gemini)</h2>
+        <p>
+          Este modo usa la API de <strong>Gemini de Google</strong>, que tiene un
+          <strong>nivel gratuito</strong>. La IA puede explicar documentos que no están en la
+          base de conocimiento (cartas raras, correos de instituciones, resúmenes legales, etc.).
+        </p>
+
+        <div class="alerta"><strong>Privacidad:</strong> al usar este modo, el texto que pegues
+        <strong>se envía a los servidores de Google</strong> para procesarse. No pegues datos
+        sensibles (ClaveÚnica, contraseñas, cédulas completas de terceros) si no es necesario.
+        Tu clave API <strong>no se guarda en el disco</strong>: vive en la memoria de la pestaña
+        y, si eliges «recordar», se borra automáticamente al cerrar la pestaña (sessionStorage).
+        Y como siempre: <strong>la IA se puede equivocar; no sustituye asesoramiento profesional</strong>.</div>
+
+        <h3>1. Consigue tu clave gratuita (1 minuto)</h3>
+        <ol>
+          <li>Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</li>
+          <li>Pulsa «Create API key» (crear clave de API) y copia la clave (empieza por <code>AIza…</code>).</li>
+          <li>Pégala abajo y guarda. El nivel gratuito de <code>gemini-2.5-flash</code> permite bastantes consultas al día, suficiente para uso personal.</li>
+        </ol>
+
+        <div class="config-ia">
+          <input type="password" id="ia-apikey" maxlength="200" placeholder="Pega aquí tu clave API (AIza… o AQ.…)" autocomplete="off" />
+          <select id="ia-modelo">
+            <option value="gemini-flash-latest">Gemini Flash (última versión, recomendado)</option>
+            <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (más rápido/límite mayor)</option>
+          </select>
+          <button id="ia-guardar" class="btn-primary">Guardar clave</button>
+        </div>
+        <label class="chk-recordar"><input type="checkbox" id="ia-recordar" checked /> Recordar la clave mientras esta pestaña esté abierta (se borra al cerrar)</label>
+        <p class="hint" id="ia-estado-clave"></p>
+
+        <h3>2. Pega tu documento y pregunta</h3>
+        <textarea id="ia-texto" rows="9" maxlength="20000" placeholder="Pega aquí el texto del documento o describe el trámite…"></textarea>
+        <input type="text" id="ia-pregunta" maxlength="300" placeholder="Pregunta opcional (ej: ¿me conviene firmar esto? ¿qué plazo tengo?)" />
+        <button id="ia-enviar" class="btn-primary">Explicar con IA 🤖</button>
+        <div id="ia-respuesta"></div>
+      </div>
+    </section>
+
+    <section id="panel-ayuda" class="panel">
+      <div class="card">
+        <h2>❓ Cómo usar esta herramienta</h2>
+        <ol>
+          <li><strong>Trámites:</strong> busca el trámite (ej. «cesantía», «ClaveÚnica»), lee la ficha en
+          lenguaje simple: qué es, quién puede hacerlo, pasos, plazos, costo y dónde se hace. Los enlaces
+          azules llevan al sitio oficial del organismo.</li>
+          <li><strong>Documentos:</strong> elige el documento que te llegó en la mano (finiquito, citación
+          judicial, carta de cobranza…) y verás qué significa cada parte y qué señales de alerta vigilar.</li>
+          <li><strong>Analizar un texto:</strong> pega el texto de un documento y obtén un resumen automático
+          con montos, fechas, plazos y recomendaciones generales.</li>
+        </ol>
+        <h3>Reglas de oro</h3>
+        <ul>
+          <li>🕘 <strong>Nunca ignores plazos ni citaciones:</strong> la mayoría de los problemas legales en
+          Chile se agravan por no comparecer o no responder a tiempo.</li>
+          <li>✍️ <strong>No firmes nada que no entiendas</strong> (especialmente finiquitos). Puedes firmar
+          «de acuerdo» o dejar constancia de tu disconformidad.</li>
+          <li>🔗 <strong>Verifica en la fuente oficial:</strong> desconfía de sitios que cobran por trámites
+          gratuitos; los organismos públicos casi nunca piden pago por orientación.</li>
+          <li>🧑‍⚖️ <strong>Este traductor no es un abogado ni un contador.</strong> Para decisiones con
+          consecuencias legales o tributarias, consulta a un profesional o a un organismo de ayuda
+          gratuita (Defensoría Penal Pública, Corporación de Asistencia Judicial, Dirección del Trabajo, SERNAC).</li>
+        </ul>
+        <h3>Atención gratuita del Estado</h3>
+        <ul>
+          <li><strong>ChileAtiende:</strong> orientación general, teléfono <strong>101</strong> — <a href="https://www.chileatiende.gob.cl" target="_blank" rel="noopener">chileatiende.gob.cl</a></li>
+          <li><strong>SERNAC:</strong> reclamos de consumo y financieros — <a href="https://www.sernac.cl" target="_blank" rel="noopener">sernac.cl</a></li>
+          <li><strong>Dirección del Trabajo:</strong> consultas y tutela laboral — <a href="https://www.dt.gob.cl" target="_blank" rel="noopener">dt.gob.cl</a> (dirección del trabajo en línea: <a href="https://www.dirtrab.cl" target="_blank" rel="noopener">dirtrab.cl</a>)</li>
+          <li><strong>Corporación de Asistencia Judicial:</strong> asesoría legal gratuita según nivel socioeconómico — <a href="https://www.cajchile.gob.cl" target="_blank" rel="noopener">cajchile.gob.cl</a></li>
+          <li><strong>Defensoría Penal Pública:</strong> defensa penal gratuita — <a href="https://www.dpp.cl" target="_blank" rel="noopener">dpp.cl</a></li>
+        </ul>
+
+        <h3>💡 Preguntas frecuentes</h3>
+        <div class="faq">
+          <details>
+            <summary>¿Esta app me cobra algo?</summary>
+            <div class="faq-cuerpo">No. Es gratuita y sin anuncios. Los únicos pagos posibles son los que corresponde
+            cobrar el organismo oficial del trámite (tarifas legales), y eso siempre se paga en el canal oficial, nunca aquí.</div>
+          </details>
+          <details>
+            <summary>¿Puedo confiar en lo que dice la IA (Gemini)?</summary>
+            <div class="faq-cuerpo">Con prudencia: la IA es útil para entender documentos raros, pero <strong>se puede
+            equivocar</strong> y su información puede estar desactualizada. Úsala para entender, no para decidir. Para
+            decisiones graves, confirma con la fuente oficial o un profesional.</div>
+          </details>
+          <details>
+            <summary>¿Por qué mi clave de la IA se borra al cerrar la pestaña?</summary>
+            <div class="faq-cuerpo">Por seguridad deliberada: la clave vive solo en la memoria de la pestaña (y
+            opcionalmente en almacenamiento de sesión). Así, si compartes el computador o cierras la sesión, nadie
+            queda con tu clave guardada en el disco.</div>
+          </details>
+          <details>
+            <summary>¿Sirve para mi comuna?</summary>
+            <div class="faq-cuerpo">Los trámites aquí son a <strong>nivel nacional</strong>. Los detalles municipales
+            (horas, descuentos de multas, patentes) varían por comuna: confirma en el sitio o teléfono de tu
+            municipalidad cuando el trámite sea municipal.</div>
+          </details>
+          <details>
+            <summary>¿Cómo sé si un sitio web es oficial?</summary>
+            <div class="faq-cuerpo">Los sitios del Estado terminan en <strong>.gob.cl</strong> o son dominios
+            institucionales como sii.cl, fonasa.cl, registrocivil.cl. Desconfía de webs que cobran por trámites
+            gratuitos o que llegan por WhatsApp prometiendo "acelerar" trámites.</div>
+          </details>
+          <details>
+            <summary>¿Funciona sin internet?</summary>
+            <div class="faq-cuerpo">Sí: la base de trámites/documentos y el analizador de texto funcionan 100% sin
+            conexión. Solo el modo IA (🤖) necesita internet, porque consulta la API de Google.</div>
+          </details>
+          <details>
+            <summary>No encuentro mi trámite, ¿qué hago?</summary>
+            <div class="faq-cuerpo">Tres opciones: 1) usa el buscador con otras palabras, 2) pega el texto del
+            documento en el analizador o en el modo IA para entenderlo, o 3) llama a ChileAtiende al <strong>101</strong>,
+            que orienta sobre casi todos los trámites del Estado.</div>
+          </details>
+          <details>
+            <summary>¿La información está actualizada?</summary>
+            <div class="faq-cuerpo">Cada ficha muestra su fecha de revisión (diciembre 2026 en general). Los valores
+            en pesos y calendarios cambian cada año: por eso cada ficha termina con enlaces a la fuente oficial,
+            donde siempre debe confirmarse la versión vigente.</div>
+          </details>
+          <details>
+            <summary>¿La app me puede representar o defender legalmente?</summary>
+            <div class="faq-cuerpo">No. Es solo una herramienta educativa de orientación. Para defensas legales,
+            demandas o contratos, usa la ayuda gratuita del Estado (CAJ, Defensoría Penal Pública, Dirección del
+            Trabajo) o contrata a un profesional.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detalle de ficha -->
+  <div id="modal-fondo" class="modal-fondo" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="cerrar" id="btn-cerrar" aria-label="Cerrar">✕</button>
+      <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <!-- Volver arriba -->
+  <button id="btn-top" class="btn-top" hidden aria-label="Volver arriba">↑</button>
+
+  <!-- Aviso de almacenamiento local (sin rastreo real) -->
+  <div id="banner-cookies" class="cookie-banner" hidden>
+    <span>🍪 Esta app guarda <strong>solo preferencias locales</strong> (tema, modelo de IA) en tu
+    navegador. No hay rastreadores ni datos enviados a terceros, excepto el texto que tú elijas
+    consultar con la IA de Google.</span>
+    <button id="btn-cookies-ok" class="btn-primary">Entendido</button>
+  </div>
+
+  <footer>
+    <p>
+      <strong>TrámiteClaro</strong> — proyecto educativo y gratuito. Información compilada de fuentes
+      públicas oficiales del Estado de Chile (ChileAtiende, Registro Civil, SII, Fonasa, PrevisiónSocial,
+      Dirección del Trabajo, SERNAC, Tesorería, Poder Judicial, entre otras). Última revisión general:
+      <strong>diciembre 2026</strong>.
+    </p>
+    <p>⚠️ Esta herramienta <strong>no constituye asesoría legal, previsional, tributaria ni profesional</strong>.
+    Ante dudas, confirma con el organismo oficial o un profesional matriculado.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
