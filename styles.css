@@ -620,6 +620,39 @@ html[data-tema="oscuro"] .tag.tipo  { background: #2b2345; color: #c9b8ff; }
   cursor: pointer;
 }
 
+/* Subida de archivos al modo IA */
+.subida-ia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 2px 0 12px;
+}
+.btn-tonal {
+  background: var(--celeste);
+  color: var(--titulo);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.15s var(--ease);
+}
+.btn-tonal:hover { border-color: var(--primary); background: var(--state-hover); transform: translateY(-1px); }
+.btn-tonal:active { transform: scale(0.98); }
+.btn-quitar {
+  background: none;
+  border: none;
+  color: var(--rojo);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  padding: 4px;
+}
+
 #ia-texto, #ia-pregunta {
   width: 100%;
   border: 1px solid var(--borde);

@@ -9,7 +9,7 @@ Una app web 100% estática (HTML + CSS + JS puro, sin dependencias ni build) que
 - 📋 **Trámites**: 24 fichas de trámites chilenos (cédula, ClaveÚnica, Renta, Fonasa, AFP, cesantía, multas, becas, denuncias…) con pasos, plazos, costos y **enlaces a las fuentes oficiales**.
 - 📄 **Documentos**: 16 tipos de documentos explicados sección por sección (finiquito, carta de despido, citación judicial, boleta de honorarios…), con señales de alerta y qué hacer.
 - 🔍 **Analizador de texto**: pega cualquier documento y detecta localmente tipo probable, montos, fechas, plazos y RUNs (todo en el navegador, sin enviar datos).
-- 🤖 **Modo IA (opcional)**: explica cualquier documento con la API gratuita de Gemini (Google AI Studio). La clave del usuario nunca se guarda en el disco y se borra al cerrar la pestaña.
+- 🤖 **Modo IA (opcional)**: explica cualquier documento con la API gratuita de Gemini (Google AI Studio). La clave del usuario nunca se guarda en el disco y se borra al cerrar la pestaña. Permite **subir archivos** (TXT/CSV/HTML/JSON como texto; PDF e imágenes como adjuntos nativos de Gemini).
 
 ## Cómo usarla
 

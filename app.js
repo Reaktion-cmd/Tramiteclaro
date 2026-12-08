@@ -397,6 +397,86 @@ $("#ia-modelo").addEventListener("change", () => {
 let iaEnCurso = false;
 let ultimaLlamadaIA = 0;
 
+/* ---------- Subida de archivos al modo IA ----------
+   - Texto plano (txt/md/csv/json/html/xml): se lee y se pega en el cuadro de texto.
+   - PDF e imágenes: se adjuntan a la consulta como inline_data (la API de Gemini
+     los acepta nativamente). El archivo vive solo en memoria y viaja únicamente
+     a Google cuando el usuario pulsa "Explicar con IA".
+   - Nada se guarda en disco ni se envía a otro servicio. */
+let archivoIA = null; // { nombre, mime, base64 }
+const EXT_TEXTO_IA = [".txt", ".md", ".csv", ".json", ".html", ".htm", ".xml", ".log"];
+
+function limpiarArchivoIA(mensaje) {
+  archivoIA = null;
+  $("#ia-quitar-archivo").hidden = true;
+  $("#ia-archivo-info").textContent = mensaje || "TXT, CSV, HTML, JSON, PDF o imágenes (máx. 15 MB).";
+}
+
+function leerComoBase64(archivo) {
+  return new Promise((resolver, rechazar) => {
+    const lector = new FileReader();
+    lector.onload = () => resolver(String(lector.result).split(",")[1]); // quitar prefijo data:
+    lector.onerror = () => rechazar(new Error("No se pudo leer el archivo"));
+    lector.readAsDataURL(archivo);
+  });
+}
+
+$("#ia-btn-archivo").addEventListener("click", () => $("#ia-archivo").click());
+
+$("#ia-archivo").addEventListener("change", async (e) => {
+  const archivo = e.target.files[0];
+  e.target.value = ""; // permite volver a elegir el mismo archivo más adelante
+  if (!archivo) return;
+
+  const nombre = archivo.name.toLowerCase();
+  const esTexto =
+    (archivo.type && archivo.type.startsWith("text/")) ||
+    archivo.type === "application/json" ||
+    EXT_TEXTO_IA.some((ext) => nombre.endsWith(ext));
+  const esPdf = archivo.type === "application/pdf" || nombre.endsWith(".pdf");
+  const esImagen =
+    (archivo.type && archivo.type.startsWith("image/")) ||
+    /\.(png|jpe?g|webp)$/.test(nombre);
+
+  if (esTexto) {
+    let texto = await archivo.text();
+    let aviso = "📄 " + archivo.name + " cargado como texto. Revisa el contenido en el cuadro y pulsa «Explicar con IA».";
+    if (texto.length > 20000) {
+      texto = texto.slice(0, 20000);
+      aviso += " (⚠️ truncado a 20.000 caracteres)";
+    }
+    $("#ia-texto").value = texto;
+    limpiarArchivoIA(aviso);
+    return;
+  }
+
+  if (esPdf || esImagen) {
+    if (archivo.size > 15 * 1024 * 1024) {
+      limpiarArchivoIA("⚠️ El archivo supera los 15 MB. Usa una versión más liviana o copia/pega su texto.");
+      return;
+    }
+    try {
+      const base64 = await leerComoBase64(archivo);
+      archivoIA = {
+        nombre: archivo.name,
+        mime: archivo.type || (esPdf ? "application/pdf" : "image/jpeg"),
+        base64: base64,
+      };
+      $("#ia-quitar-archivo").hidden = false;
+      $("#ia-archivo-info").innerHTML =
+        "📎 <strong>" + escHTML(archivo.name) + "</strong> (" +
+        Math.round(archivo.size / 1024) + " KB) listo. Se adjuntará al pulsar «Explicar con IA 🤖».";
+    } catch {
+      limpiarArchivoIA("⚠️ No se pudo leer el archivo. Intenta de nuevo o copia/pega el texto.");
+    }
+    return;
+  }
+
+  limpiarArchivoIA("⚠️ Formato no soportado. Usa TXT, CSV, HTML, JSON, PDF o una imagen (PNG/JPG/WebP).");
+});
+
+$("#ia-quitar-archivo").addEventListener("click", () => limpiarArchivoIA());
+
 $("#ia-enviar").addEventListener("click", async () => {
   const clave = (getClaveIA() || $("#ia-apikey").value).trim();
   const texto = $("#ia-texto").value.trim();
@@ -408,8 +488,8 @@ $("#ia-enviar").addEventListener("click", async () => {
     salida.innerHTML = `<div class="alerta">Primero guarda tu clave API gratuita (paso 1).</div>`;
     return;
   }
-  if (!texto && !pregunta) {
-    salida.innerHTML = `<div class="alerta">Pega un documento o escribe una pregunta.</div>`;
+  if (!texto && !pregunta && !archivoIA) {
+    salida.innerHTML = `<div class="alerta">Sube un archivo, pega un documento o escribe una pregunta.</div>`;
     return;
   }
   if (iaEnCurso) {
@@ -425,10 +505,19 @@ $("#ia-enviar").addEventListener("click", async () => {
   boton.disabled = true;
   salida.innerHTML = `<div class="hallazgo"><span class="spin"></span>Pensando… puede tardar unos segundos.</div>`;
 
-  const promptUsuario = (texto ? "DOCUMENTO O TEXTO A EXPLICAR:\n" + texto + "\n\n" : "") +
-    (pregunta ? "PREGUNTA DEL USUARIO: " + pregunta : "Explica este documento o trámite según tus reglas.");
+  let promptUsuario = "";
+  if (texto) promptUsuario += "DOCUMENTO O TEXTO A EXPLICAR:\n" + texto + "\n\n";
+  promptUsuario += "INSTRUCCIÓN: " + (pregunta ||
+    (archivoIA && !texto
+      ? "Explica el documento adjunto según tus reglas: qué es, cómo leerlo, plazos y riesgos de firmar o no firmar."
+      : "Explica este documento o trámite según tus reglas."));
 
   async function llamarGemini(modelo) {
+    const partes = [];
+    if (archivoIA) {
+      partes.push({ inline_data: { mime_type: archivoIA.mime, data: archivoIA.base64 } });
+    }
+    partes.push({ text: promptUsuario });
     return fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${encodeURIComponent(clave)}`,
       {
@@ -436,7 +525,7 @@ $("#ia-enviar").addEventListener("click", async () => {
         headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: PROMPT_SISTEMA }] },
-          contents: [{ role: "user", parts: [{ text: promptUsuario }] }],
+          contents: [{ role: "user", parts: partes }],
           generationConfig: { temperature: 0.4, maxOutputTokens: 8192 },
         }),
       }

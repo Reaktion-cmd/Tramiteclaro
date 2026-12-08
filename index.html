@@ -119,7 +119,13 @@
         <label class="chk-recordar"><input type="checkbox" id="ia-recordar" checked /> Recordar la clave mientras esta pestaña esté abierta (se borra al cerrar)</label>
         <p class="hint" id="ia-estado-clave"></p>
 
-        <h3>2. Pega tu documento y pregunta</h3>
+        <h3>2. Sube o pega tu documento y pregunta</h3>
+        <div class="subida-ia">
+          <input type="file" id="ia-archivo" hidden accept=".txt,.md,.csv,.json,.html,.htm,.xml,.log,.pdf,.png,.jpg,.jpeg,.webp" />
+          <button id="ia-btn-archivo" class="btn-tonal" type="button">📄 Subir documento</button>
+          <span id="ia-archivo-info" class="hint">TXT, CSV, HTML, JSON, PDF o imágenes (máx. 15&nbsp;MB). El archivo solo se envía a Google al analizar, igual que el texto.</span>
+          <button id="ia-quitar-archivo" class="btn-quitar" type="button" hidden>✕ Quitar archivo</button>
+        </div>
         <textarea id="ia-texto" rows="9" maxlength="20000" placeholder="Pega aquí el texto del documento o describe el trámite…"></textarea>
         <input type="text" id="ia-pregunta" maxlength="300" placeholder="Pregunta opcional (ej: ¿me conviene firmar esto? ¿qué plazo tengo?)" />
         <button id="ia-enviar" class="btn-primary">Explicar con IA 🤖</button>
