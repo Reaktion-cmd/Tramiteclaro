@@ -229,6 +229,7 @@ $("#btn-analizar").addEventListener("click", () => {
   const salida = $("#resultado-analisis");
   if (texto.length < 15) {
     salida.innerHTML = `<div class="alerta">Pega un texto más largo para poder analizarlo.</div>`;
+    ultimoTextoAnalizado = "";
     return;
   }
 
@@ -291,6 +292,36 @@ $("#btn-analizar").addEventListener("click", () => {
       if (item) abrirFicha(item, coleccion);
     });
   });
+
+  ultimoTextoAnalizado = texto;
+});
+
+/* Reutilización del analizador sin recargar la página:
+   - «Limpiar» borra texto y resultados y deja la pestaña como nueva.
+   - Si el usuario modifica el texto tras un análisis, se avisa que los
+     resultados visibles corresponden al análisis anterior. */
+let ultimoTextoAnalizado = "";
+
+$("#btn-limpiar").addEventListener("click", () => {
+  $("#texto-analizar").value = "";
+  ultimoTextoAnalizado = "";
+  const salida = $("#resultado-analisis");
+  salida.innerHTML = "";
+  $("#texto-analizar").focus();
+});
+
+$("#texto-analizar").addEventListener("input", () => {
+  const salida = $("#resultado-analisis");
+  if (!salida.innerHTML) return;
+  if ($("#texto-analizar").value.trim() === ultimoTextoAnalizado) return;
+  if (!salida.querySelector("#aviso-cambios")) {
+    salida.insertAdjacentHTML(
+      "afterbegin",
+      `<div class="alerta" id="aviso-cambios">✏️ <strong>Modificaste el texto.</strong>
+      Los resultados de abajo corresponden al análisis anterior:
+      pulsa <strong>«🔍 Analizar texto»</strong> para actualizarlos o <strong>«🧹 Limpiar y empezar de nuevo»</strong> para partir de cero.</div>`
+    );
+  }
 });
 
 /* ============================================================

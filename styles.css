@@ -516,6 +516,14 @@ main { padding: 20px 24px 48px; max-width: 1200px; margin: 0 auto; }
   color: var(--texto);
 }
 
+/* Fila de botones del analizador */
+.fila-botones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 /* ---------- Analizador ---------- */
 .analyzer-card textarea {
   width: 100%;
