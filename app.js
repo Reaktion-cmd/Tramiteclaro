@@ -40,9 +40,13 @@ function crearTarjeta(item, coleccion) {
   div.innerHTML = `
     <span class="cat">${T("cat." + item.categoria)}</span>
     <h3><span class="icono">${item.icono}</span> ${trad.nombre}</h3>
-    <p>${trad.resumen || item.queEs.slice(0, 140) + "…"}</p>
+    <p>${enlazarURLs(trad.resumen || item.queEs.slice(0, 140) + "…")}</p>
   `;
   div.addEventListener("click", () => abrirFicha(item, coleccion));
+  // Los enlaces internos de la tarjeta no deben abrir la ficha a la vez
+  div.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", (e) => e.stopPropagation());
+  });
   return div;
 }
 
@@ -104,11 +108,31 @@ function renderFiltros(coleccion, contenedorId, propiedadFiltro, onChange) {
 }
 
 /* ---------- Ficha detallada (modal) ---------- */
+/* Convierte menciones de sitios oficiales dentro de un texto en enlaces clicables:
+   acepta URLs completas (https://…) y dominios simples (registrocivil.cl, www.x.gob.cl, …).
+   Primero escapa el HTML, usa tokens temporales para no re-procesar lo ya enlazado. */
+function enlazarURLs(texto) {
+  if (!texto) return texto;
+  const tokens = [];
+  let html = escHTML(texto).replace(/https?:\/\/[^\s<>«»"')]+/g, (m) => {
+    tokens.push(`<a href="${m}" target="_blank" rel="noopener noreferrer">${m}</a>`);
+    return `\u0000${tokens.length - 1}\u0000`;
+  });
+  html = html.replace(
+    /(^|[\s(«“'"¿¡])(www\.[a-zA-Z0-9-]+\.[a-zA-Z0-9.-]+|(?:[a-zA-Z0-9-]+\.)+(?:cl|gob\.cl|com|app|dev|org|net)(?:\/[^\s<>«»"'.,;)]*)?)/g,
+    (m, pre, dom) => {
+      const url = "https://" + dom;
+      return pre + `<a href="${url}" target="_blank" rel="noopener noreferrer">${dom}</a>`;
+    }
+  );
+  return html.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[i]);
+}
+
 function abrirFicha(item, coleccion) {
   const esTramite = coleccion === TRAMITES;
   let html = `<span class="badge">${T("cat." + item.categoria)}</span> <span class="badge">${T("ficha.revisado")}: ${item.actualizado}</span>`;
   html += `<h2>${item.icono} ${item.nombre}</h2>`;
-  html += `<p>${item.resumen || item.queEs}</p>`;
+  html += `<p>${enlazarURLs(item.resumen || item.queEs)}</p>`;
 
   if (IDIOMAS[idiomaActual].beta) {
     html += `<div class="alerta">${T("ficha.beta")}</div>`;
@@ -118,22 +142,22 @@ function abrirFicha(item, coleccion) {
   }
 
   if (esTramite) {
-    html += `<div class="dato"><strong>${T("ficha.quien")}</strong> ${item.quien}</div>`;
+    html += `<div class="dato"><strong>${T("ficha.quien")}</strong> ${enlazarURLs(item.quien)}</div>`;
     html += `<h3>${T("ficha.pasos")}</h3><ol class="pasos">`;
-    item.pasos.forEach((p) => { html += `<li><strong>${p.t}.</strong> ${p.d}</li>`; });
+    item.pasos.forEach((p) => { html += `<li><strong>${enlazarURLs(p.t)}.</strong> ${enlazarURLs(p.d)}</li>`; });
     html += `</ol>`;
-    html += `<div class="dato"><strong>${T("ficha.plazos")}</strong> ${item.plazos}</div>`;
-    html += `<div class="dato"><strong>${T("ficha.costo")}</strong> ${item.costo}</div>`;
+    html += `<div class="dato"><strong>${T("ficha.plazos")}</strong> ${enlazarURLs(item.plazos)}</div>`;
+    html += `<div class="dato"><strong>${T("ficha.costo")}</strong> ${enlazarURLs(item.costo)}</div>`;
   } else {
     html += `<h3>${T("ficha.leer")}</h3><ul>`;
-    item.comoLeer.forEach((p) => { html += `<li>${p}</li>`; });
+    item.comoLeer.forEach((p) => { html += `<li>${enlazarURLs(p)}</li>`; });
     html += `</ul>`;
-    html += `<div class="dato"><strong>${T("ficha.plazos")}</strong> ${item.plazos}</div>`;
-    html += `<div class="dato"><strong>${T("ficha.quehacer")}</strong> ${item.queHacer}</div>`;
+    html += `<div class="dato"><strong>${T("ficha.plazos")}</strong> ${enlazarURLs(item.plazos)}</div>`;
+    html += `<div class="dato"><strong>${T("ficha.quehacer")}</strong> ${enlazarURLs(item.queHacer)}</div>`;
   }
 
   html += `<h3>${T("ficha.alertas")}</h3><ul>`;
-  item.alertas.forEach((a) => { html += `<li>${a}</li>`; });
+  item.alertas.forEach((a) => { html += `<li>${enlazarURLs(a)}</li>`; });
   html += `</ul>`;
 
   html += `<div class="alerta"><strong>${T("ficha.recuerda")}</strong> esta explicación es orientativa. Confirma siempre
