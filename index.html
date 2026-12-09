@@ -28,19 +28,20 @@
         <span class="logo"><img src="logo.png" alt="Logo de TrámiteClaro" /></span>
         <span class="marca-texto">
           <h1>TrámiteClaro</h1>
-          <p class="tagline">Trámites y documentos de Chile, explicados en lenguaje sencillo</p>
+          <p class="tagline" data-i18n="app.lema">Trámites y documentos de Chile, explicados en lenguaje sencillo</p>
         </span>
       </button>
     </div>
     <div class="topbar-derecha">
+      <select id="selector-idioma" class="selector-idioma" title="Idioma / Language" aria-label="Idioma"></select>
       <div class="searchbox">
-        <input type="search" id="buscar" maxlength="80" placeholder="Buscar en todo el sitio… (ej: finiquito, cédula, renta)" autocomplete="off" />
+        <input type="search" id="buscar" maxlength="80" data-i18n-placeholder="buscar.placeholder" placeholder="Buscar en todo el sitio… (ej: finiquito, cédula, renta)" autocomplete="off" />
       </div>
       <button id="btn-tema" class="btn-tema" title="Cambiar entre modo claro y oscuro">🌙 Oscuro</button>
     </div>
   </header>
 
-  <div class="disclaimer-banner" role="note">
+  <div class="disclaimer-banner" role="note" data-i18n-html="aviso.banner">
     ⚠️ <strong>Aviso importante:</strong> esta herramienta solo <em>explica</em> en lenguaje simple.
     La información es orientativa y puede quedar desactualizada. <strong>No sustituye el asesoramiento
     de un profesional</strong> (abogado, contador, asistente social) ni la información oficial del
@@ -49,11 +50,11 @@
   </div>
 
   <nav class="tabs" aria-label="Secciones">
-    <button class="tab active" data-tab="tramites">📋 Trámites</button>
-    <button class="tab" data-tab="documentos">📄 Documentos</button>
-    <button class="tab" data-tab="analizador">🔍 Analizar un texto</button>
-    <button class="tab" data-tab="ia">🤖 Explicar con IA</button>
-    <button class="tab" data-tab="ayuda">❓ Cómo usar</button>
+    <button class="tab active" data-tab="tramites" data-i18n="tab.tramites">📋 Trámites</button>
+    <button class="tab" data-tab="documentos" data-i18n="tab.documentos">📄 Documentos</button>
+    <button class="tab" data-tab="analizador" data-i18n="tab.analizar">🔍 Analizar un texto</button>
+    <button class="tab" data-tab="ia" data-i18n="tab.ia">🤖 Explicar con IA</button>
+    <button class="tab" data-tab="ayuda" data-i18n="tab.ayuda">❓ Cómo usar</button>
   </nav>
 
   <main>
@@ -69,19 +70,19 @@
 
     <section id="panel-analizador" class="panel">
       <div class="card analyzer-card">
-        <h2>🔍 Analizador de texto</h2>
-        <p>
+        <h2 data-i18n="analizador.titulo">🔍 Analizador de texto</h2>
+        <p data-i18n-html="analizador.intro">
           Copia y pega aquí el texto de un documento (carta de despido, citación judicial, notificación
           de deuda, boleta, correo de una institución…) y la app intentará detectar <strong>de qué se trata,
           montos, fechas y plazos</strong>, y te dirá qué mirar con atención y dónde pedir ayuda.
         </p>
-        <p class="hint">Todo se procesa <strong>en tu navegador</strong>: nada se envía a internet. Es un
+        <p class="hint" data-i18n-html="analizador.nota">Todo se procesa <strong>en tu navegador</strong>: nada se envía a internet. Es un
         análisis automático y aproximado: si el documento es importante (demanda, despido, embargo),
         <strong>consultá con un profesional</strong>.</p>
-        <textarea id="texto-analizar" rows="9" maxlength="50000" placeholder="Pega aquí el texto del documento…"></textarea>
+        <textarea id="texto-analizar" rows="9" maxlength="50000" data-i18n-placeholder="analizador.placeholder" placeholder="Pega aquí el texto del documento…"></textarea>
         <div class="fila-botones">
-          <button id="btn-analizar" class="btn-primary">🔍 Analizar texto</button>
-          <button id="btn-limpiar" class="btn-tonal" type="button">🧹 Limpiar y empezar de nuevo</button>
+          <button id="btn-analizar" class="btn-primary" data-i18n="analizador.boton">🔍 Analizar texto</button>
+          <button id="btn-limpiar" class="btn-tonal" type="button" data-i18n="analizador.limpiar">🧹 Limpiar y empezar de nuevo</button>
         </div>
         <div id="resultado-analisis"></div>
       </div>
@@ -89,21 +90,21 @@
 
     <section id="panel-ia" class="panel">
       <div class="card">
-        <h2>🤖 Explicar cualquier documento con IA (Gemini)</h2>
-        <p>
+        <h2 data-i18n="ia.titulo">🤖 Explicar cualquier documento con IA (Gemini)</h2>
+        <p data-i18n-html="ia.intro">
           Este modo usa la API de <strong>Gemini de Google</strong>, que tiene un
           <strong>nivel gratuito</strong>. La IA puede explicar documentos que no están en la
           base de conocimiento (cartas raras, correos de instituciones, resúmenes legales, etc.).
         </p>
 
-        <div class="alerta"><strong>Privacidad:</strong> al usar este modo, el texto que pegues
+        <div class="alerta" data-i18n-html="ia.privacidad"><strong>Privacidad:</strong> al usar este modo, el texto que pegues
         <strong>se envía a los servidores de Google</strong> para procesarse. No pegues datos
         sensibles (ClaveÚnica, contraseñas, cédulas completas de terceros) si no es necesario.
         Tu clave API <strong>no se guarda en el disco</strong>: vive en la memoria de la pestaña
         y, si eliges «recordar», se borra automáticamente al cerrar la pestaña (sessionStorage).
         Y como siempre: <strong>la IA se puede equivocar; no sustituye asesoramiento profesional</strong>.</div>
 
-        <h3>1. Consigue tu clave gratuita (1 minuto)</h3>
+        <h3 data-i18n="ia.paso1">1. Consigue tu clave gratuita (1 minuto)</h3>
         <ol>
           <li>Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</li>
           <li>Pulsa «Create API key» (crear clave de API) y copia la clave (empieza por <code>AIza…</code>).</li>
@@ -117,29 +118,30 @@
             <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
             <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (más rápido/límite mayor)</option>
           </select>
-          <button id="ia-guardar" class="btn-primary">Guardar clave</button>
+          <button id="ia-guardar" class="btn-primary" data-i18n="ia.guardar">Guardar clave</button>
         </div>
-        <label class="chk-recordar"><input type="checkbox" id="ia-recordar" checked /> Recordar la clave mientras esta pestaña esté abierta (se borra al cerrar)</label>
+        <label class="chk-recordar"><input type="checkbox" id="ia-recordar" checked /> <span data-i18n="ia.recordar">Recordar la clave mientras esta pestaña esté abierta (se borra al cerrar)</span></label>
         <p class="hint" id="ia-estado-clave"></p>
 
-        <h3>2. Sube o pega tu documento y pregunta</h3>
+        <h3 data-i18n="ia.paso2">2. Sube o pega tu documento y pregunta</h3>
         <div class="subida-ia">
           <input type="file" id="ia-archivo" hidden accept=".txt,.md,.csv,.json,.html,.htm,.xml,.log,.pdf,.png,.jpg,.jpeg,.webp" />
-          <button id="ia-btn-archivo" class="btn-tonal" type="button">📄 Subir documento</button>
+          <button id="ia-btn-archivo" class="btn-tonal" type="button" data-i18n="ia.subir">📄 Subir documento</button>
           <span id="ia-archivo-info" class="hint">TXT, CSV, HTML, JSON, PDF o imágenes (máx. 15&nbsp;MB). El archivo solo se envía a Google al analizar, igual que el texto.</span>
           <button id="ia-quitar-archivo" class="btn-quitar" type="button" hidden>✕ Quitar archivo</button>
         </div>
         <textarea id="ia-texto" rows="9" maxlength="20000" placeholder="Pega aquí el texto del documento o describe el trámite…"></textarea>
         <input type="text" id="ia-pregunta" maxlength="300" placeholder="Pregunta opcional (ej: ¿me conviene firmar esto? ¿qué plazo tengo?)" />
-        <button id="ia-enviar" class="btn-primary">Explicar con IA 🤖</button>
+        <button id="ia-enviar" class="btn-primary" data-i18n="ia.enviar">Explicar con IA 🤖</button>
         <div id="ia-respuesta"></div>
       </div>
     </section>
 
     <section id="panel-ayuda" class="panel">
       <div class="card">
-        <h2>❓ Cómo usar esta herramienta</h2>
-        <ol>
+        <h2 data-i18n="ayuda.titulo">❓ Cómo usar esta herramienta</h2>
+        <div class="alerta nota-beta" hidden></div>
+        <ol data-i18n-html="ayuda.intro">
           <li><strong>Trámites:</strong> busca el trámite (ej. «cesantía», «ClaveÚnica»), lee la ficha en
           lenguaje simple: qué es, quién puede hacerlo, pasos, plazos, costo y dónde se hace. Los enlaces
           azules llevan al sitio oficial del organismo.</li>
@@ -149,7 +151,7 @@
           con montos, fechas, plazos y recomendaciones generales.</li>
         </ol>
         <h3>Reglas de oro</h3>
-        <ul>
+        <ul data-i18n-html="ayuda.reglas">
           <li>🕘 <strong>Nunca ignores plazos ni citaciones:</strong> la mayoría de los problemas legales en
           Chile se agravan por no comparecer o no responder a tiempo.</li>
           <li>✍️ <strong>No firmes nada que no entiendas</strong> (especialmente finiquitos). Puedes firmar
@@ -170,6 +172,7 @@
         </ul>
 
         <h3>💡 Preguntas frecuentes</h3>
+        <div class="alerta nota-faq" hidden data-i18n="ayuda.faqaviso"></div>
         <div class="faq">
           <details>
             <summary>¿Esta app me cobra algo?</summary>
@@ -241,24 +244,25 @@
 
   <!-- Aviso de almacenamiento local (sin rastreo real) -->
   <div id="banner-cookies" class="cookie-banner" hidden>
-    <span>🍪 Esta app guarda <strong>solo preferencias locales</strong> (tema, modelo de IA) en tu
+    <span data-i18n-html="cookies.texto">🍪 Esta app guarda <strong>solo preferencias locales</strong> (tema, modelo de IA) en tu
     navegador. No hay rastreadores ni datos enviados a terceros, excepto el texto que tú elijas
     consultar con la IA de Google.</span>
-    <button id="btn-cookies-ok" class="btn-primary">Entendido</button>
+    <button id="btn-cookies-ok" class="btn-primary" data-i18n="cookies.boton">Entendido</button>
   </div>
 
   <footer>
-    <p>
+    <p data-i18n-html="footer.texto">
       <strong>TrámiteClaro</strong> — proyecto educativo y gratuito. Información compilada de fuentes
       públicas oficiales del Estado de Chile (ChileAtiende, Registro Civil, SII, Fonasa, PrevisiónSocial,
       Dirección del Trabajo, SERNAC, Tesorería, Poder Judicial, entre otras). Última revisión general:
       <strong>diciembre 2026</strong>.
     </p>
-    <p>⚠️ Esta herramienta <strong>no constituye asesoría legal, previsional, tributaria ni profesional</strong>.
+    <p data-i18n-html="footer.aviso">⚠️ Esta herramienta <strong>no constituye asesoría legal, previsional, tributaria ni profesional</strong>.
     Ante dudas, confirma con el organismo oficial o un profesional matriculado.</p>
   </footer>
 
   <script src="data.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

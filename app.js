@@ -34,12 +34,13 @@ document.querySelectorAll(".tab").forEach((btn) => {
 
 /* ---------- Render de tarjetas ---------- */
 function crearTarjeta(item, coleccion) {
+  const trad = fichaTraducida(item);
   const div = document.createElement("article");
   div.className = "card tarjeta";
   div.innerHTML = `
-    <span class="cat">${item.categoria}</span>
-    <h3><span class="icono">${item.icono}</span> ${item.nombre}</h3>
-    <p>${item.resumen || item.queEs.slice(0, 140) + "…"}</p>
+    <span class="cat">${T("cat." + item.categoria)}</span>
+    <h3><span class="icono">${item.icono}</span> ${trad.nombre}</h3>
+    <p>${trad.resumen || item.queEs.slice(0, 140) + "…"}</p>
   `;
   div.addEventListener("click", () => abrirFicha(item, coleccion));
   return div;
@@ -77,12 +78,12 @@ function renderLista() {
   ld.innerHTML = "";
 
   if (tramites.length === 0) {
-    lt.innerHTML = `<p class="hint">Sin resultados para «${escHTML(terminoBusqueda)}». Prueba con otra palabra (ej. «cesantía», «multa», «renta»).</p>`;
+    lt.innerHTML = `<p class="hint">${T("buscar.sinresultados").replace("{q}", escHTML(terminoBusqueda))}</p>`;
   } else {
     tramites.forEach((t) => lt.appendChild(crearTarjeta(t, TRAMITES)));
   }
   if (documentos.length === 0) {
-    ld.innerHTML = `<p class="hint">Sin resultados para «${escHTML(terminoBusqueda)}».</p>`;
+    ld.innerHTML = `<p class="hint">${T("buscar.sinresultados").replace("{q}", escHTML(terminoBusqueda))}</p>`;
   } else {
     documentos.forEach((d) => ld.appendChild(crearTarjeta(d, DOCUMENTOS)));
   }
@@ -94,7 +95,7 @@ function renderFiltros(coleccion, contenedorId, propiedadFiltro, onChange) {
   categoriasDe(coleccion).forEach((cat) => {
     const chip = document.createElement("button");
     chip.className = "chip" + (cat === propiedadFiltro ? " active" : "");
-    chip.textContent = cat;
+    chip.textContent = cat === "Todos" ? T("cat.Todos") : T("cat." + cat);
     chip.addEventListener("click", () => {
       onChange(cat);
     });
@@ -105,33 +106,40 @@ function renderFiltros(coleccion, contenedorId, propiedadFiltro, onChange) {
 /* ---------- Ficha detallada (modal) ---------- */
 function abrirFicha(item, coleccion) {
   const esTramite = coleccion === TRAMITES;
-  let html = `<span class="badge">${item.categoria}</span> <span class="badge">Revisado: ${item.actualizado}</span>`;
+  let html = `<span class="badge">${T("cat." + item.categoria)}</span> <span class="badge">${T("ficha.revisado")}: ${item.actualizado}</span>`;
   html += `<h2>${item.icono} ${item.nombre}</h2>`;
   html += `<p>${item.resumen || item.queEs}</p>`;
 
-  if (esTramite) {
-    html += `<div class="dato"><strong>¿Quién puede hacerlo?</strong> ${item.quien}</div>`;
-    html += `<h3>Pasos, en simple</h3><ol class="pasos">`;
-    item.pasos.forEach((p) => { html += `<li><strong>${p.t}.</strong> ${p.d}</li>`; });
-    html += `</ol>`;
-    html += `<div class="dato"><strong>⏰ Plazos:</strong> ${item.plazos}</div>`;
-    html += `<div class="dato"><strong>💸 Costo:</strong> ${item.costo}</div>`;
-  } else {
-    html += `<h3>📖 Cómo leerlo, sección por sección</h3><ul>`;
-    item.comoLeer.forEach((p) => { html += `<li>${p}</li>`; });
-    html += `</ul>`;
-    html += `<div class="dato"><strong>⏰ Plazos:</strong> ${item.plazos}</div>`;
-    html += `<div class="dato"><strong>👉 Qué hacer:</strong> ${item.queHacer}</div>`;
+  if (IDIOMAS[idiomaActual].beta) {
+    html += `<div class="alerta">${T("ficha.beta")}</div>`;
+  }
+  if (idiomaActual !== "es") {
+    html += `<div class="dato">${T("ficha.detalle")}</div>`;
   }
 
-  html += `<h3>⚠️ Señales de alerta</h3><ul>`;
+  if (esTramite) {
+    html += `<div class="dato"><strong>${T("ficha.quien")}</strong> ${item.quien}</div>`;
+    html += `<h3>${T("ficha.pasos")}</h3><ol class="pasos">`;
+    item.pasos.forEach((p) => { html += `<li><strong>${p.t}.</strong> ${p.d}</li>`; });
+    html += `</ol>`;
+    html += `<div class="dato"><strong>${T("ficha.plazos")}</strong> ${item.plazos}</div>`;
+    html += `<div class="dato"><strong>${T("ficha.costo")}</strong> ${item.costo}</div>`;
+  } else {
+    html += `<h3>${T("ficha.leer")}</h3><ul>`;
+    item.comoLeer.forEach((p) => { html += `<li>${p}</li>`; });
+    html += `</ul>`;
+    html += `<div class="dato"><strong>${T("ficha.plazos")}</strong> ${item.plazos}</div>`;
+    html += `<div class="dato"><strong>${T("ficha.quehacer")}</strong> ${item.queHacer}</div>`;
+  }
+
+  html += `<h3>${T("ficha.alertas")}</h3><ul>`;
   item.alertas.forEach((a) => { html += `<li>${a}</li>`; });
   html += `</ul>`;
 
-  html += `<div class="alerta"><strong>Recuerda:</strong> esta explicación es orientativa. Confirma siempre
+  html += `<div class="alerta"><strong>${T("ficha.recuerda")}</strong> esta explicación es orientativa. Confirma siempre
   en las fuentes oficiales y, si el asunto es grave, consulta con un profesional.</div>`;
 
-  html += `<div class="fuentes"><h3>🔗 Fuentes oficiales (verificar aquí)</h3>`;
+  html += `<div class="fuentes"><h3>${T("ficha.fuentes")}</h3>`;
   item.fuentes.forEach((f) => {
     html += `<div class="fuente-item">→ <a href="${f.u}" target="_blank" rel="noopener">${f.n}</a> — ${f.u}</div>`;
   });
@@ -228,14 +236,13 @@ $("#btn-analizar").addEventListener("click", () => {
   const texto = $("#texto-analizar").value.trim();
   const salida = $("#resultado-analisis");
   if (texto.length < 15) {
-    salida.innerHTML = `<div class="alerta">Pega un texto más largo para poder analizarlo.</div>`;
+    salida.innerHTML = `<div class="alerta">${T("analizador.corto")}</div>`;
     ultimoTextoAnalizado = "";
     return;
   }
 
   const r = analizarTexto(texto);
   let html = `<h3>Resultado del análisis (automático y aproximado)</h3>`;
-
   if (r.tipos.length) {
     html += `<h3>🗂️ Tipo de documento probable</h3>`;
     r.tipos.slice(0, 3).forEach((t) => {
@@ -317,9 +324,7 @@ $("#texto-analizar").addEventListener("input", () => {
   if (!salida.querySelector("#aviso-cambios")) {
     salida.insertAdjacentHTML(
       "afterbegin",
-      `<div class="alerta" id="aviso-cambios">✏️ <strong>Modificaste el texto.</strong>
-      Los resultados de abajo corresponden al análisis anterior:
-      pulsa <strong>«🔍 Analizar texto»</strong> para actualizarlos o <strong>«🧹 Limpiar y empezar de nuevo»</strong> para partir de cero.</div>`
+      `<div class="alerta" id="aviso-cambios">${T("analizador.cambios")}</div>`
     );
   }
 });
@@ -348,6 +353,7 @@ Reglas estrictas:
 5. Cuando la decisión tenga consecuencias legales, laborales, de salud o tributarias serias, recomienda consultar a un profesional (abogado, contador, asistente social) o pedir ayuda gratuita (ChileAtiende tel. 101, SERNAC, Dirección del Trabajo, Corporación de Asistencia Judicial, Defensoría Penal Pública).
 6. Di claramente cuando no estés seguro o cuando tu información pueda estar desactualizada.
 7. Termina SIEMPRE con una línea breve de advertencia: que esto no sustituye asesoramiento profesional y que debe verificarse en la fuente oficial.
+8. Si el usuario escribe en otro idioma (inglés, portugués, kreyòl, quechua, aymara, mapudungun, chino u otro), responde en ese mismo idioma. Para lenguas indígenas que no domines con certeza, responde en español sencillo y aclara que la traducción exacta puede variar.
 
 Formato: usa encabezados con "###", listas con "- " o "1.", y negrilla con **texto**. Sé conciso pero completo.`;
 
@@ -399,8 +405,8 @@ function estadoClaveIA() {
   const validos = [...$("#ia-modelo").options].map((o) => o.value);
   $("#ia-modelo").value = validos.includes(guardado) ? guardado : "gemini-flash-latest";
   $("#ia-estado-clave").textContent = clave
-    ? "✅ Clave activa en esta pestaña (no se guarda en el disco)."
-    : "Sin clave activa. Consíguela gratis en aistudio.google.com/apikey.";
+    ? T("ia.estado.ok")
+    : T("ia.estado.sin");
 }
 
 $("#ia-guardar").addEventListener("click", () => {
@@ -617,7 +623,7 @@ $("#ia-enviar").addEventListener("click", async () => {
 /* ---------- Tema claro/oscuro ---------- */
 function aplicarTema(tema) {
   document.documentElement.dataset.tema = tema;
-  $("#btn-tema").textContent = tema === "oscuro" ? "☀️ Claro" : "🌙 Oscuro";
+  $("#btn-tema").textContent = tema === "oscuro" ? T("tema.claro") : T("tema.oscuro");
 }
 aplicarTema(
   localStorage.getItem("tc_tema") ||
@@ -666,6 +672,17 @@ $("#btn-cookies-ok").addEventListener("click", () => {
 });
 
 /* ---------- Inicio ---------- */
+aplicarIdiomaEstatico();
+poblarSelectorIdioma($("#selector-idioma"));
+$("#selector-idioma").value = idiomaActual;
+$("#selector-idioma").addEventListener("change", () => {
+  idiomaActual = $("#selector-idioma").value;
+  localStorage.setItem("tc_idioma", idiomaActual); // preferencia de idioma (no es un dato sensible)
+  aplicarIdiomaEstatico();
+  pintarFiltros();
+  renderLista();
+  aplicarTema(document.documentElement.dataset.tema || "claro");
+});
 pintarFiltros();
 renderLista();
 estadoClaveIA();

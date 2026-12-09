@@ -210,6 +210,20 @@ body {
 .btn-tema:hover { background: var(--state-hover); transform: translateY(-1px); }
 .btn-tema:active { background: var(--state-press); transform: scale(0.98); }
 
+.selector-idioma {
+  background: transparent;
+  border: 1px solid var(--outline);
+  color: var(--texto);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s var(--ease);
+}
+.selector-idioma:hover { background: var(--state-hover); }
+.selector-idioma option { color: #1a1c20; background: #fff; }
+
 /* ---------- Aviso de seguridad ---------- */
 .disclaimer-banner {
   background: var(--aviso-bg);
