@@ -41,12 +41,15 @@
     </div>
   </header>
 
-  <div class="disclaimer-banner" role="note" data-i18n-html="aviso.banner">
+  <div id="disclaimer-banner" class="disclaimer-banner" role="note">
+    <span class="aviso-texto" data-i18n-html="aviso.banner">
     ⚠️ <strong>Aviso importante:</strong> esta herramienta solo <em>explica</em> en lenguaje simple.
     La información es orientativa y puede quedar desactualizada. <strong>No sustituye el asesoramiento
     de un profesional</strong> (abogado, contador, asistente social) ni la información oficial del
     organismo correspondiente. Antes de actuar, <strong>confirma siempre en la fuente oficial</strong>
     (enlaces al final de cada ficha).
+    </span>
+    <button id="aviso-cerrar" class="aviso-cerrar" type="button" aria-label="Cerrar aviso" title="Cerrar aviso">✕</button>
   </div>
 
   <nav class="tabs" aria-label="Secciones">

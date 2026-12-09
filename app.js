@@ -687,6 +687,15 @@ $("#btn-inicio").addEventListener("click", () => {
   document.querySelector('.tab[data-tab="tramites"]').click();
 });
 
+/* ---------- Aviso importante: cierre con "X" (vuelve en la próxima visita) ---------- */
+if (sessionStorage.getItem("tc_aviso_cerrado")) {
+  $("#disclaimer-banner").hidden = true;
+}
+$("#aviso-cerrar").addEventListener("click", () => {
+  $("#disclaimer-banner").hidden = true;
+  sessionStorage.setItem("tc_aviso_cerrado", "1");
+});
+
 /* ---------- Aviso de almacenamiento local (mostrar solo la primera vez) ---------- */if (!localStorage.getItem("tc_aviso_local_ok")) {
   $("#banner-cookies").hidden = false;
 }

@@ -224,13 +224,36 @@ body {
 .selector-idioma:hover { background: var(--state-hover); }
 .selector-idioma option { color: #1a1c20; background: #fff; }
 
-/* ---------- Aviso de seguridad ---------- */
+/* ---------- Aviso importante (con botón de cierre) ---------- */
 .disclaimer-banner {
   background: var(--aviso-bg);
   color: var(--aviso-texto);
   padding: 10px 24px;
   font-size: 0.88rem;
   border-bottom: 1px solid color-mix(in srgb, var(--aviso-borde) 45%, transparent);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.aviso-texto { flex: 1; }
+.aviso-cerrar {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--aviso-texto) 35%, transparent);
+  color: inherit;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.aviso-cerrar:hover {
+  background: color-mix(in srgb, var(--aviso-texto) 85%, transparent);
+  color: var(--aviso-bg);
 }
 
 /* ---------- Pestañas (estilo chips M3) ---------- */
