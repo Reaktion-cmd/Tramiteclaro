@@ -491,6 +491,124 @@ main { padding: 20px 24px 48px; max-width: 1200px; margin: 0 auto; }
 }
 .btn-top:hover { box-shadow: var(--sombra-3); transform: translateY(-3px); }
 
+/* ---------- Chatbot de ayuda ---------- */
+.btn-chat {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 46;
+  width: 56px; height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.35rem;
+  cursor: pointer;
+  box-shadow: var(--sombra-2);
+  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.btn-chat:hover { box-shadow: var(--sombra-3); transform: translateY(-3px); }
+
+.chat-panel {
+  position: fixed;
+  left: 20px;
+  bottom: 88px;
+  z-index: 60;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(620px, calc(100vh - 120px));
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-l);
+  box-shadow: var(--sombra-3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: aparecer 0.25s var(--ease);
+}
+
+.chat-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px 18px;
+  background: var(--celeste);
+}
+.chat-titulo { font-weight: 700; color: var(--titulo); font-size: 0.98rem; }
+.chat-cabecera .cerrar { position: static; }
+
+.chat-mensajes {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 160px;
+}
+
+.msg {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.msg.usuario {
+  align-self: flex-end;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-bottom-right-radius: 4px;
+}
+.msg.bot {
+  align-self: flex-start;
+  background: var(--celeste);
+  color: var(--texto);
+  border-bottom-left-radius: 4px;
+}
+.msg.bot a { color: var(--enlace); font-weight: 500; }
+.msg.bot ul, .msg.bot ol { padding-left: 20px; margin: 6px 0; }
+.msg.bot li { margin-bottom: 4px; }
+.msg.bot h4 { color: var(--titulo); margin: 10px 0 4px; }
+
+.chat-sugerencias {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 14px 10px;
+}
+.chat-sugerencias .chip { font-size: 0.78rem; padding: 5px 12px; }
+
+.chat-entrada {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--borde);
+}
+.chat-entrada input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--input);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.chat-entrada input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.chat-entrada .btn-primary { padding: 10px 18px; font-size: 0.88rem; }
+
+@media (max-width: 640px) {
+  .btn-chat { left: 14px; bottom: 14px; }
+  .chat-panel { left: 8px; right: 8px; width: auto; bottom: 80px; }
+}
+
 /* ---------- Banner de almacenamiento (snackbar M3) ---------- */
 .cookie-banner {
   position: fixed;

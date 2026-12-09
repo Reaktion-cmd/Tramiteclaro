@@ -218,6 +218,23 @@ const UI = {
     zh: "🍪 本应用仅在浏览器中保存<strong>本地偏好设置</strong>（主题、AI模型）。没有跟踪器，也不会向第三方发送数据，除非你选择用谷歌AI查询的文字。",
   },
   "cookies.boton": { es: "Entendido", en: "Got it", pt: "Entendi", gcr: "Konprann", zh: "明白了", qu: "Chaskini", ay: "Amt'awa", arn: "Kimküleel", rap: "Mā'eha" },
+  "chat.titulo": { es: "Chat de ayuda", en: "Help chat", pt: "Chat de ajuda", gcr: "Chat èd", zh: "帮助聊天" },
+  "chat.placeholder": { es: "Escribe tu duda…", en: "Type your question…", pt: "Escreva sua dúvida…", gcr: "Ekri kesyon ou…", zh: "输入你的疑问…" },
+  "chat.enviar": { es: "Enviar", en: "Send", pt: "Enviar", gcr: "Voye", zh: "发送" },
+  "chat.saludo": {
+    es: "👋 ¡Hola! Soy el asistente de TrámiteClaro. Pregúntame sobre trámites, documentos o cualquier duda con la app.<br><br>💡 Para respuestas con IA, agrega tu clave gratuita en la pestaña 🤖 (<a href=\"https://aistudio.google.com/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com/apikey</a>). Mientras tanto, puedo buscarte las fichas relacionadas con tu pregunta.",
+    en: "👋 Hi! I'm the TrámiteClaro assistant. Ask me about procedures, documents or any question about the app.<br><br>💡 For AI-powered answers, add your free key in the 🤖 tab (<a href=\"https://aistudio.google.com/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com/apikey</a>). Meanwhile, I can find the entries related to your question.",
+    pt: "👋 Olá! Sou o assistente do TrámiteClaro. Pergunte sobre trâmites, documentos ou qualquer dúvida com o app.<br><br>💡 Para respostas com IA, adicione sua chave gratuita na aba 🤖 (<a href=\"https://aistudio.google.com/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com/apikey</a>). Enquanto isso, posso buscar as fichas relacionadas à sua pergunta.",
+    gcr: "👋 Bonjou! Mwen se asistan TrámiteClaro a. Mand m sou pwosedi, dokiman oswa nenpòt kesyon sou aplikasyon an.<br><br>💡 Pou repons ak IA, ajoute kle gratis ou nan onglet 🤖 la (<a href=\"https://aistudio.google.com/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com/apikey</a>). Pandan se sa, mwen ka chèche fich ki gen rapò ak kesyon ou.",
+    zh: "👋 你好！我是 TrámiteClaro 助手。可以问我有关手续、文件或应用本身的问题。<br><br>💡 如需AI解答，请在 🤖 标签页添加免费密钥（<a href=\"https://aistudio.google.com/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com/apikey</a>）。在此之前，我可以帮你搜索相关条目。",
+  },
+  "chat.sinclave": {
+    es: "Te ayudo con la información local de la app. Estas fichas podrían servirte:<br><small>(Para respuestas conversacionales con IA, agrega tu clave gratuita en la pestaña 🤖.)</small>",
+    en: "I can help with the app's local information. These entries may be useful:<br><small>(For conversational AI answers, add your free key in the 🤖 tab.)</small>",
+    pt: "Posso ajudar com a informação local do app. Estas fichas podem ser úteis:<br><small>(Para respostas conversacionais com IA, adicione sua chave gratuita na aba 🤖.)</small>",
+    gcr: "Mwen ka ede w ak enfòmasyon lokal aplikasyon an. Fich sa yo ka sèvi ou:<br><small>(Pou repons konvèsasyonèl ak IA, ajoute kle gratis ou nan onglet 🤖 la.)</small>",
+    zh: "我可以帮你查询应用内的本地信息。以下条目可能有帮助：<br><small>（如需AI对话解答，请在 🤖 标签页添加免费密钥。）</small>",
+  },
 };
 
 /* ---------- Títulos y resúmenes de fichas ---------- */

@@ -245,6 +245,26 @@
   <!-- Volver arriba -->
   <button id="btn-top" class="btn-top" hidden aria-label="Volver arriba">↑</button>
 
+  <!-- Chatbot de ayuda -->
+  <button id="btn-chat" class="btn-chat" type="button" aria-label="Chat de ayuda" title="Chat de ayuda">💬</button>
+  <div id="chat-panel" class="chat-panel" hidden role="dialog" aria-label="Chat de ayuda">
+    <div class="chat-cabecera">
+      <span class="chat-titulo">🤖 <span data-i18n="chat.titulo">Chat de ayuda</span></span>
+      <button id="chat-cerrar" class="cerrar" type="button" aria-label="Cerrar chat">✕</button>
+    </div>
+    <div id="chat-mensajes" class="chat-mensajes"></div>
+    <div class="chat-sugerencias" id="chat-sugerencias">
+      <button class="chip" type="button" data-pregunta="¿Cómo renuevo mi cédula de identidad?">🪪 Cédula</button>
+      <button class="chip" type="button" data-pregunta="¿Qué hago con un finiquito que no entiendo?">✍️ Finiquito</button>
+      <button class="chip" type="button" data-pregunta="¿Cómo postulo a becas y gratuidad?">🎓 Becas</button>
+      <button class="chip" type="button" data-pregunta="Me llegó una carta de cobranza, ¿qué hago?">📮 Cobranza</button>
+    </div>
+    <div class="chat-entrada">
+      <input type="text" id="chat-input" maxlength="500" data-i18n-placeholder="chat.placeholder" placeholder="Escribe tu duda…" autocomplete="off" />
+      <button id="chat-enviar" class="btn-primary" type="button" data-i18n="chat.enviar" aria-label="Enviar">Enviar</button>
+    </div>
+  </div>
+
   <!-- Aviso de almacenamiento local (sin rastreo real) -->
   <div id="banner-cookies" class="cookie-banner" hidden>
     <span data-i18n-html="cookies.texto">🍪 Esta app guarda <strong>solo preferencias locales</strong> (tema, modelo de IA) en tu

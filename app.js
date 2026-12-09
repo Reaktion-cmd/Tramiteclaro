@@ -50,29 +50,30 @@ function crearTarjeta(item, coleccion) {
   return div;
 }
 
+/* Búsqueda de sitio completo: título, resumen, categoría Y todo el contenido de la ficha.
+   (Global para reutilizarla también en el chatbot.) */
+function buscaEnContenido(obj) {
+  let contenido = [obj.nombre, obj.resumen || obj.queEs, obj.categoria, obj.quien || ""];
+  if (obj.pasos) contenido = contenido.concat(obj.pasos.map((p) => p.t + " " + p.d));
+  if (obj.comoLeer) contenido = contenido.concat(obj.comoLeer);
+  if (obj.alertas) contenido = contenido.concat(obj.alertas);
+  if (obj.queHacer) contenido.push(obj.queHacer);
+  if (obj.plazos) contenido.push(obj.plazos);
+  return normalizar(contenido.join(" "));
+}
+
 function renderLista() {
   const q = normalizar(terminoBusqueda.trim());
 
-  function buscaEn(obj) {
-    // Búsqueda de sitio completo: título, resumen, categoría Y todo el contenido de la ficha
-    let contenido = [obj.nombre, obj.resumen || obj.queEs, obj.categoria, obj.quien || ""];
-    if (obj.pasos) contenido = contenido.concat(obj.pasos.map((p) => p.t + " " + p.d));
-    if (obj.comoLeer) contenido = contenido.concat(obj.comoLeer);
-    if (obj.alertas) contenido = contenido.concat(obj.alertas);
-    if (obj.queHacer) contenido.push(obj.queHacer);
-    if (obj.plazos) contenido.push(obj.plazos);
-    return normalizar(contenido.join(" "));
-  }
-
   const tramites = TRAMITES.filter((t) => {
     const okCat = filtroTramite === "Todos" || t.categoria === filtroTramite;
-    const okQ = !q || buscaEn(t).includes(q);
+    const okQ = !q || buscaEnContenido(t).includes(q);
     return okCat && okQ;
   });
 
   const documentos = DOCUMENTOS.filter((d) => {
     const okCat = filtroDocumento === "Todos" || d.categoria === filtroDocumento;
-    const okQ = !q || buscaEn(d).includes(q);
+    const okQ = !q || buscaEnContenido(d).includes(q);
     return okCat && okQ;
   });
 
@@ -703,6 +704,174 @@ $("#btn-cookies-ok").addEventListener("click", () => {
   localStorage.setItem("tc_aviso_local_ok", "1");
   $("#banner-cookies").hidden = true;
 });
+
+/* ============================================================
+   Chatbot de ayuda
+   - Sin clave API: búsqueda local en la base de conocimiento y
+     sugerencia de fichas relacionadas (funciona para cualquier visitante).
+   - Con clave API (la misma del modo 🤖): conversación con Gemini,
+     con memoria de las últimas preguntas y el prompt de TrámiteClaro.
+   ============================================================ */
+
+let chatHistorial = [];   // solo en memoria, nunca se guarda en disco
+let chatPensando = false;
+
+function chatAgregar(quien, html) {
+  const div = document.createElement("div");
+  div.className = "msg " + quien;
+  div.innerHTML = html;
+  $("#chat-mensajes").appendChild(div);
+  const mensajes = $("#chat-mensajes");
+  mensajes.scrollTop = mensajes.scrollHeight;
+  return div;
+}
+
+function chatActivarEnlacesFicha(nodo) {
+  nodo.querySelectorAll("a[data-ficha]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const col = a.dataset.col === "TRAMITES" ? TRAMITES : DOCUMENTOS;
+      const item = col.find((x) => x.id === a.dataset.ficha);
+      if (item) abrirFicha(item, col);
+    });
+  });
+}
+
+function chatSugerirFichas(texto) {
+  const palabras = normalizar(texto).split(/\s+/).filter((p) => p.length >= 4);
+  if (!palabras.length) return [];
+  return [...TRAMITES, ...DOCUMENTOS]
+    .map((item) => {
+      const contenido = buscaEnContenido(item);
+      const puntos = palabras.reduce((acc, p) => acc + (contenido.includes(p) ? 1 : 0), 0);
+      return { item, puntos };
+    })
+    .filter((x) => x.puntos > 0)
+    .sort((a, b) => b.puntos - a.puntos)
+    .slice(0, 3);
+}
+
+function abrirChat() {
+  $("#chat-panel").hidden = false;
+  $("#btn-chat").hidden = true;
+  if (!$("#chat-mensajes").children.length) {
+    chatAgregar("bot", T("chat.saludo"));
+  }
+  $("#chat-input").focus();
+}
+
+function cerrarChat() {
+  $("#chat-panel").hidden = true;
+  $("#btn-chat").hidden = false;
+}
+
+$("#btn-chat").addEventListener("click", abrirChat);
+$("#chat-cerrar").addEventListener("click", cerrarChat);
+
+document.querySelectorAll("#chat-sugerencias .chip").forEach((b) => {
+  b.addEventListener("click", () => {
+    $("#chat-input").value = b.dataset.pregunta;
+    enviarChat();
+  });
+});
+
+$("#chat-enviar").addEventListener("click", enviarChat);
+$("#chat-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") enviarChat();
+});
+
+function enviarChat() {
+  const entrada = $("#chat-input");
+  const texto = entrada.value.trim();
+  if (!texto || chatPensando) return;
+  entrada.value = "";
+  chatAgregar("usuario", escHTML(texto));
+  chatHistorial.push({ role: "user", text: texto });
+  procesarChat();
+}
+
+async function procesarChat() {
+  const clave = getClaveIA();
+  const ultima = chatHistorial[chatHistorial.length - 1].text;
+  const sugerencias = chatSugerirFichas(ultima);
+
+  /* --- Modo sin clave: búsqueda local --- */
+  if (!clave) {
+    let html = T("chat.sinclave");
+    if (sugerencias.length) {
+      html += "<ul>" + sugerencias.map((s) => {
+        const col = TRAMITES.includes(s.item) ? "TRAMITES" : "DOCUMENTOS";
+        return `<li><a href="#" data-ficha="${s.item.id}" data-col="${col}">${s.item.icono} ${escHTML(fichaTraducida(s.item).nombre)}</a></li>`;
+      }).join("") + "</ul>";
+    } else {
+      html += "<br>🔎 Prueba con palabras como «cédula», «cesantía», «becas», «multa»…";
+    }
+    const nodo = chatAgregar("bot", html);
+    chatActivarEnlacesFicha(nodo);
+    return;
+  }
+
+  /* --- Modo con clave: Gemini --- */
+  chatPensando = true;
+  const nodoPensando = chatAgregar("bot", `<span class="spin"></span>`);
+  try {
+    const modelo = $("#ia-modelo").value || "gemini-flash-latest";
+    const contenido = chatHistorial.slice(-8).map((m) => ({
+      role: m.role,
+      parts: [{ text: m.text }],
+    }));
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${encodeURIComponent(clave)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{
+              text: PROMPT_SISTEMA +
+                "\nAdemás, estás en un chat breve de ayuda: responde en máximo 6-8 líneas, salvo que pidan más detalle. Si la pregunta se refiere a un trámite o documento, menciona al final la fuente oficial (sitio .gob.cl o .cl) donde confirmar.",
+            }],
+          },
+          contents: contenido,
+          generationConfig: { temperature: 0.4, maxOutputTokens: 2048 },
+        }),
+      }
+    );
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      let msg = "Error " + resp.status;
+      if (resp.status === 429) msg = "Se agotó el límite gratuito por ahora (429). Espera un rato.";
+      else if (resp.status === 400 && data.error?.message?.includes("API key")) msg = "La clave API no es válida.";
+      else if (data.error?.message) msg = data.error.message;
+      nodoPensando.innerHTML = `<strong>No pude consultar la IA.</strong> ${escHTML(msg)}<br>Puedo igualmente buscarte información local:`;
+      const suger = chatSugerirFichas(ultima);
+      if (suger.length) {
+        nodoPensando.insertAdjacentHTML("beforeend", "<ul>" + suger.map((s) => {
+          const col = TRAMITES.includes(s.item) ? "TRAMITES" : "DOCUMENTOS";
+          return `<li><a href="#" data-ficha="${s.item.id}" data-col="${col}">${s.item.icono} ${escHTML(fichaTraducida(s.item).nombre)}</a></li>`;
+        }).join("") + "</ul>");
+        chatActivarEnlacesFicha(nodoPensando);
+      }
+      return;
+    }
+
+    const partes = data?.candidates?.[0]?.content?.parts || [];
+    const textoResp = partes.map((p) => p.text || "").join("");
+    if (!textoResp) {
+      nodoPensando.innerHTML = "No obtuve respuesta (posible bloqueo de seguridad). Reformula tu pregunta sin datos sensibles.";
+      return;
+    }
+    nodoPensando.innerHTML = mdBasico(textoResp);
+    chatHistorial.push({ role: "model", text: textoResp });
+  } catch {
+    nodoPensando.innerHTML = "<strong>Error de conexión</strong> con la API de Gemini. Revisa tu internet o inténtalo luego. El buscador y las fichas siguen funcionando sin conexión.";
+  } finally {
+    chatPensando = false;
+    const mensajes = $("#chat-mensajes");
+    mensajes.scrollTop = mensajes.scrollHeight;
+  }
+}
 
 /* ---------- Inicio ---------- */
 aplicarIdiomaEstatico();
