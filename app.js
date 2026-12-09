@@ -109,6 +109,17 @@ function renderFiltros(coleccion, contenedorId, propiedadFiltro, onChange) {
 }
 
 /* ---------- Ficha detallada (modal) ---------- */
+/* Detecta fichas con más de 6 meses sin revisión (item.actualizado = "AAAA-MM") */
+function fichaAnticuada(item) {
+  const partes = String(item.actualizado || "").split("-").map(Number);
+  if (partes.length !== 2 || Number.isNaN(partes[0])) return false;
+  const [anio, mes] = partes;
+  const fecha = new Date(anio, mes - 1, 1);
+  const hoy = new Date();
+  const meses = (hoy.getFullYear() - fecha.getFullYear()) * 12 + (hoy.getMonth() - fecha.getMonth());
+  return meses >= 6;
+}
+
 /* Convierte menciones de sitios oficiales dentro de un texto en enlaces clicables:
    acepta URLs completas (https://…) y dominios simples (registrocivil.cl, www.x.gob.cl, …).
    Primero escapa el HTML, usa tokens temporales para no re-procesar lo ya enlazado. */
@@ -135,6 +146,9 @@ function abrirFicha(item, coleccion) {
   html += `<h2>${item.icono} ${item.nombre}</h2>`;
   html += `<p>${enlazarURLs(item.resumen || item.queEs)}</p>`;
 
+  if (fichaAnticuada(item)) {
+    html += `<div class="alerta">${T("ficha.anticuado")}</div>`;
+  }
   if (IDIOMAS[idiomaActual].beta) {
     html += `<div class="alerta">${T("ficha.beta")}</div>`;
   }

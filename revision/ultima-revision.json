@@ -1,0 +1,402 @@
+{
+  "https://www.registrocivil.cl": {
+    "http": 200,
+    "hash": "700506fd3ffa9388a36c41eb04ab567e9c2359399cffd0e54d0db1c5b704bbe6",
+    "revisado": "2026-12-09T01:31:06.559Z",
+    "fichas": [
+      "cedula",
+      "certificados",
+      "migraciones",
+      "pasaporte",
+      "fallecimiento"
+    ]
+  },
+  "https://www.chileatiende.gob.cl/fichas/3430-cedula-de-identidad": {
+    "http": 200,
+    "hash": "99f03e5668c06e8732588c55dd8f6faa457cc756887823ab6b6222d1ea96f211",
+    "revisado": "2026-12-09T01:31:08.355Z",
+    "fichas": [
+      "cedula"
+    ]
+  },
+  "https://www.claveunica.gob.cl": {
+    "http": 200,
+    "hash": "eb84bf76f282803a4aa2a5a26ce8b30506ec3792d0f7fc463920f99411f874df",
+    "revisado": "2026-12-09T01:31:10.429Z",
+    "fichas": [
+      "claveunica"
+    ]
+  },
+  "https://www.chileatiende.gob.cl": {
+    "http": 200,
+    "hash": "1e2542c0d8610eabec5cdabad847b2424afc7a4e16f1919425d88d25bebd97d7",
+    "revisado": "2026-12-09T01:31:12.159Z",
+    "fichas": [
+      "claveunica",
+      "pension-afp",
+      "cesantia",
+      "subsidios",
+      "notaria",
+      "licencia-conducir",
+      "permiso-circulacion",
+      "subsidio-habitacional",
+      "pgu",
+      "certificados-estudios",
+      "cuenta-rut",
+      "discapacidad",
+      "nacionalidad",
+      "aporte-familiar",
+      "poder-notarial"
+    ]
+  },
+  "https://serviciomigraciones.cl": {
+    "http": 200,
+    "hash": "0ea7b057cef8eb2cd241da7556280771591a998439b1958145b16cb5eb9e7cbf",
+    "revisado": "2026-12-09T01:31:14.632Z",
+    "fichas": [
+      "migraciones",
+      "nacionalidad"
+    ]
+  },
+  "https://www.sii.cl": {
+    "http": 200,
+    "hash": "5f37485c779b1ae10a220aa7c8db2a69f62eb0bbf07e2d17758de95f5e2ece50",
+    "revisado": "2026-12-09T01:31:16.179Z",
+    "fichas": [
+      "rut-sii",
+      "renta",
+      "contribuciones",
+      "fallecimiento",
+      "liquidacion-sueldo",
+      "boleta-honorarios",
+      "informe-cotizaciones"
+    ]
+  },
+  "https://www.portaltributario.cl": {
+    "error": "fetch failed",
+    "revisado": "2026-12-09T01:31:17.690Z",
+    "fichas": [
+      "rut-sii"
+    ]
+  },
+  "https://www.sii.cl/renta": {
+    "http": 404,
+    "hash": "3d0bb16c5b590bf47044b60dddcb859325b27d7bb6c2df6e13fe05c129d72ccd",
+    "revisado": "2026-12-09T01:31:19.237Z",
+    "fichas": [
+      "renta"
+    ]
+  },
+  "https://www.fonasa.cl": {
+    "http": 403,
+    "hash": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+    "revisado": "2026-12-09T01:31:21.201Z",
+    "fichas": [
+      "isapre-fonasa",
+      "fonasa-atencion",
+      "licencia-medica",
+      "exoneracion-cotiz",
+      "credencial-fonasa",
+      "poliza-isapre",
+      "licencia-medica-doc"
+    ]
+  },
+  "https://www.supersalud.gob.cl": {
+    "http": 200,
+    "hash": "e81500eac6fd44bfb8fced6aac89a0707ae8f92a6dbb176a2da759acd40d7724",
+    "revisado": "2026-12-09T01:31:22.939Z",
+    "fichas": [
+      "isapre-fonasa",
+      "fonasa-atencion",
+      "licencia-medica",
+      "credencial-fonasa",
+      "poliza-isapre"
+    ]
+  },
+  "https://www.minsal.cl": {
+    "http": 200,
+    "hash": "0f57cbf1de59b919c025a1a6ee222607eb4c0be4f105e3c5b2cf5aa900d57cac",
+    "revisado": "2026-12-09T01:31:25.146Z",
+    "fichas": [
+      "fonasa-atencion"
+    ]
+  },
+  "https://www.previsionsocial.gob.cl": {
+    "http": 200,
+    "hash": "ac8ad4e8c1a20bb91079ac3a75555b2e42cc66bc22a6e40da9b6e3413d4f3018",
+    "revisado": "2026-12-09T01:31:27.216Z",
+    "fichas": [
+      "pension-afp",
+      "exoneracion-cotiz",
+      "cambio-fondo-afp",
+      "pgu",
+      "fallecimiento",
+      "cartola-afp",
+      "informe-cotizaciones"
+    ]
+  },
+  "https://www.spensiones.cl": {
+    "http": 200,
+    "hash": "eabd47de0538250c4c9e12b91a462723d41232f065dea4655d32d90d9da9504a",
+    "revisado": "2026-12-09T01:31:28.771Z",
+    "fichas": [
+      "pension-afp",
+      "cambio-fondo-afp",
+      "cartola-afp"
+    ]
+  },
+  "https://www.suseso.cl": {
+    "http": 200,
+    "hash": "f5c86d2f363260a7188f289e54535fa1daf3a269aae2b50b2b3e33caa5d557e2",
+    "revisado": "2026-12-09T01:31:30.343Z",
+    "fichas": [
+      "cesantia",
+      "finiquito"
+    ]
+  },
+  "https://www.afc.cl": {
+    "http": 200,
+    "hash": "5c83faf0b03c32fc10b9d9755206fdffe44abf0a2715c0b322f70fd684e8fe40",
+    "revisado": "2026-12-09T01:31:32.635Z",
+    "fichas": [
+      "cesantia"
+    ]
+  },
+  "https://www.dt.gob.cl": {
+    "http": 200,
+    "hash": "21fde609e16dec32a71c264e4d6f5b03d4ebeb7eecfa5113428042905c814251",
+    "revisado": "2026-12-09T01:31:37.673Z",
+    "fichas": [
+      "cesantia",
+      "tutela-laboral",
+      "contrato-trabajo",
+      "carta-despido",
+      "finiquito",
+      "liquidacion-sueldo"
+    ]
+  },
+  "https://www.dirtrab.cl": {
+    "http": 200,
+    "hash": "d3bbed8621a95ad6729b0e8f77a5a59555c868909cee028f20c0fdbe6ebffe49",
+    "revisado": "2026-12-09T01:31:39.221Z",
+    "fichas": [
+      "tutela-laboral",
+      "contrato-trabajo",
+      "carta-despido"
+    ]
+  },
+  "https://www.cajchile.gob.cl": {
+    "error": "fetch failed",
+    "revisado": "2026-12-09T01:31:40.736Z",
+    "fichas": [
+      "tutela-laboral"
+    ]
+  },
+  "https://www.tesoreria.cl": {
+    "http": 200,
+    "hash": "11ba992d37917f70ccaa20b1f62f881d470d6e98b7d789a7a8188286aa6e6fc2",
+    "revisado": "2026-12-09T01:31:42.464Z",
+    "fichas": [
+      "multas",
+      "contribuciones",
+      "permiso-circulacion",
+      "parte-transito"
+    ]
+  },
+  "https://oficinajudicialvirtual.pjud.cl": {
+    "http": 200,
+    "hash": "0817b1b1e3c6eaabd2864122d53e403ca40c252bd2b01edb197c66b288611892",
+    "revisado": "2026-12-09T01:31:44.040Z",
+    "fichas": [
+      "multas",
+      "poder-judicial",
+      "citacion-judicial"
+    ]
+  },
+  "https://www.pjud.cl": {
+    "http": 200,
+    "hash": "fc02830f2d07f927f4f2c0d4692a2c95c2e2f66e09049d2e90b1ad90df83827e",
+    "revisado": "2026-12-09T01:31:45.986Z",
+    "fichas": [
+      "multas",
+      "poder-judicial",
+      "citacion-judicial",
+      "parte-transito"
+    ]
+  },
+  "https://www.sernac.cl": {
+    "http": 200,
+    "hash": "d2b166a5989e5d0907ff3da1fc5676936ac8096a946c1851dd02e3dea19e7a7f",
+    "revisado": "2026-12-09T01:31:47.531Z",
+    "fichas": [
+      "sernac-reclamos",
+      "carta-cobranza"
+    ]
+  },
+  "https://www.sernacfinanciero.cl": {
+    "http": 403,
+    "hash": "5db0fbada5363b5f2e983e9bbbe25333ed6aa0ab48695cbf1a8bd675364ccc3b",
+    "revisado": "2026-12-09T01:31:49.333Z",
+    "fichas": [
+      "sernac-reclamos",
+      "carta-cobranza"
+    ]
+  },
+  "https://www.registrosocial.gob.cl": {
+    "http": 200,
+    "hash": "01b50d0ca9ff1af2f9c842096e9e1822af3f99e151a0c897eedbb9bb313f0e77",
+    "revisado": "2026-12-09T01:31:50.916Z",
+    "fichas": [
+      "subsidios",
+      "becas",
+      "subsidio-habitacional"
+    ]
+  },
+  "https://www.minvu.cl": {
+    "http": 200,
+    "hash": "4a052a27fbd13ac2173e507916d40450c5580a9197e912f8eaa5c66917bf4b51",
+    "revisado": "2026-12-09T01:31:52.556Z",
+    "fichas": [
+      "subsidios",
+      "subsidio-habitacional"
+    ]
+  },
+  "https://www.boletinconcursal.cl": {
+    "http": 200,
+    "hash": "30e40db472e30ed91d781bea952896d113a1c5533de96b46decb2be4887ef22b",
+    "revisado": "2026-12-09T01:31:54.104Z",
+    "fichas": [
+      "boletin-concursal",
+      "carta-cobranza",
+      "informe-boletin"
+    ]
+  },
+  "https://www.sie.gob.cl": {
+    "error": "fetch failed",
+    "revisado": "2026-12-09T01:31:55.622Z",
+    "fichas": [
+      "boletin-concursal",
+      "informe-boletin"
+    ]
+  },
+  "https://www.compin.cl": {
+    "http": 200,
+    "hash": "d1f93d5398676a6377d2d1f2fac31c642f1c741b53c5e87b068d42d82cfabde4",
+    "revisado": "2026-12-09T01:31:57.226Z",
+    "fichas": [
+      "licencia-medica",
+      "licencia-medica-doc"
+    ]
+  },
+  "https://www.fuas.cl": {
+    "http": 200,
+    "hash": "db9eea39a8be14b9139d3d5ade2dc7924324994974535b30d7ff7462a7184f98",
+    "revisado": "2026-12-09T01:31:58.776Z",
+    "fichas": [
+      "becas"
+    ]
+  },
+  "https://www.mineduc.cl": {
+    "http": 200,
+    "hash": "0b7a6469480087f4c965127b3cad6bb79ec0a0422d4505ec35c6b35b48b0ead1",
+    "revisado": "2026-12-09T01:32:00.819Z",
+    "fichas": [
+      "becas",
+      "certificados-estudios"
+    ]
+  },
+  "https://www.comisariavirtual.cl": {
+    "http": 200,
+    "hash": "2ce748dcabd1f68f1f4e8a38cb4d08a71da0c489e9eb5825cecd7d0521e50eb0",
+    "revisado": "2026-12-09T01:32:02.866Z",
+    "fichas": [
+      "denuncias"
+    ]
+  },
+  "https://www.fiscaliaechile.cl": {
+    "error": "fetch failed",
+    "revisado": "2026-12-09T01:32:04.378Z",
+    "fichas": [
+      "denuncias"
+    ]
+  },
+  "https://www.pdi.cl": {
+    "error": "fetch failed",
+    "revisado": "2026-12-09T01:32:05.929Z",
+    "fichas": [
+      "denuncias"
+    ]
+  },
+  "https://apostilla.minrel.gob.cl": {
+    "error": "fetch failed",
+    "revisado": "2026-12-09T01:32:07.459Z",
+    "fichas": [
+      "notaria",
+      "poder-notarial"
+    ]
+  },
+  "https://www.conaset.cl": {
+    "error": "fetch failed",
+    "revisado": "2026-12-09T01:32:08.998Z",
+    "fichas": [
+      "licencia-conducir",
+      "permiso-circulacion"
+    ]
+  },
+  "https://www.bancoestado.cl": {
+    "http": 200,
+    "hash": "6a372839a6c15d3625855ef18c217fb02a4aab2734f5acfb947018c39b2d96d7",
+    "revisado": "2026-12-09T01:32:10.555Z",
+    "fichas": [
+      "cuenta-rut"
+    ]
+  },
+  "https://www.senadis.gob.cl": {
+    "http": 200,
+    "hash": "811977c5b788baf082f76d5e125a417e939c05d3227a81ad9a0691248da364be",
+    "revisado": "2026-12-09T01:32:13.406Z",
+    "fichas": [
+      "discapacidad"
+    ]
+  },
+  "https://www.ministeriodesarrollosocial.gob.cl": {
+    "http": 200,
+    "hash": "f9bba09423cb19f40f87c6b9d7e541b0fc335f8276b55d275d83849e5d8b1fa5",
+    "revisado": "2026-12-09T01:32:15.328Z",
+    "fichas": [
+      "discapacidad"
+    ]
+  },
+  "https://www.sence.cl": {
+    "http": 200,
+    "hash": "c4173c5b1af34564bd8331b9b782dc746f35dfa45f99c7274718b4833e5a5c69",
+    "revisado": "2026-12-09T01:32:16.996Z",
+    "fichas": [
+      "sence"
+    ]
+  },
+  "https://www.mintrab.gob.cl": {
+    "http": 200,
+    "hash": "c1e8c33234645f506c99759ec70b9aa52e5cd10c69b41d6d20e58f8881a773bb",
+    "revisado": "2026-12-09T01:32:19.973Z",
+    "fichas": [
+      "sence"
+    ]
+  },
+  "https://www.dpp.cl": {
+    "http": 200,
+    "hash": "190efac097ab0bbf377b43ff2697d0fe3284ecd1b97fcb6065a5e623a21c8a1a",
+    "revisado": "2026-12-09T01:32:22.374Z",
+    "fichas": [
+      "citacion-judicial"
+    ]
+  },
+  "https://www.aportefamiliar.cl": {
+    "http": 200,
+    "hash": "c07b2e08e518b0609c270bbe19aed7e744fb41a5a942ee4ccca4fc68b63e7db5",
+    "revisado": "2026-12-09T01:32:23.994Z",
+    "fichas": [
+      "aporte-familiar"
+    ]
+  }
+}

@@ -168,6 +168,17 @@ const UI = {
   "ficha.fuentes": { es: "🔗 Fuentes oficiales (verificar aquí)", en: "🔗 Official sources (verify here)", pt: "🔗 Fontes oficiais (verifique aqui)", gcr: "🔗 Sous ofisyèl (verifye isit)", zh: "🔗 官方来源（在此核实）", qu: "🔗 Oficial fuentekuna", ay: "🔗 Oficial fuentenaka", arn: "🔗 Oficial fuente", rap: "🔗 Me'e monu'a" },
   "ficha.recuerda": { es: "Recuerda:", en: "Remember:", pt: "Lembre-se:", gcr: "Sonje:", zh: "请记住：", qu: "Yuyariy:", ay: "Amtaña:", arn: "Chmeyutual:", rap: "Manava:" },
   "ficha.revisado": { es: "Revisado", en: "Reviewed", pt: "Revisado", gcr: "Revize", zh: "已审核", qu: "Qawaychasqa", ay: "Mayt'ata", arn: "Kintufentu", rap: "Titaporoi" },
+  "ficha.anticuado": {
+    es: "⏰ Esta ficha lleva más de 6 meses sin revisión: puede estar desactualizada. Verifica siempre en las fuentes oficiales.",
+    en: "⏰ This entry hasn't been reviewed in over 6 months: it may be outdated. Always verify with the official sources.",
+    pt: "⏰ Esta ficha está há mais de 6 meses sem revisão: pode estar desatualizada. Verifique sempre nas fontes oficiais.",
+    gcr: "⏰ Fich sa a gen plis pase 6 mwa san revizyon: l ka vin fin vye. Toujou verifye nan sous ofisyèl yo.",
+    zh: "⏰ 本条目已超过6个月未审核：可能已过时。请务必以官方来源核实。",
+    qu: "⏰ Kay qillqa suyachikun ñawpaq: oficial fuenteta qaway.",
+    ay: "⏰ Aka qillqa jank'akiw jank'akiwa: oficial fuente katxaruña.",
+    arn: "⏰ Ttafi qillqa piüke mew: oficial fuente kintun.",
+    rap: "⏰ He puka'apuka hou: titaporo'i i te me'e monu'a.",
+  },
   "ficha.beta": {
     es: "ℹ️ Traducción preliminar (beta): puede contener errores. El contenido detallado está en español; se recomienda revisión de hablantes nativos.",
     en: "ℹ️ Preliminary translation (beta): may contain errors. Detailed content is in Spanish; native-speaker review is recommended.",

@@ -1,0 +1,36 @@
+name: Revisión de fuentes oficiales
+
+on:
+  schedule:
+    # Día 5 de cada mes, 06:00 UTC (03:00 de Chile continental)
+    - cron: "0 6 5 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Revisar fuentes oficiales de las fichas
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/revisar-fuentes.mjs
+
+      - name: Guardar snapshot de la revisión
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add revision/ultima-revision.json || true
+          git diff --cached --quiet || git commit -m "Revisión automática de fuentes: actualiza snapshot"
+          git push
